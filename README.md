@@ -1,10 +1,92 @@
-# Currículo de Estevam Souza
+<div align="center">
+
+<img src="docs/marca/logo.svg" alt="Logo: Currículo de Estevam Souza" width="120" />
+
+# Currículo de Estevam Souza: carreira, competências e projetos
+
+**Um currículo que nunca fica desatualizado.**
+
+Currículo online em Astro. Perfil, carreira, competências e projetos vêm do painel do site pessoal por MCP, os mesmos dados do site principal e do portfólio.
+
+🔗 **Site:** [curriculo-estevam.vercel.app](https://curriculo-estevam.vercel.app) · **Site principal:** [www.estevamsouza.com.br](https://www.estevamsouza.com.br)
+
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** O conteúdo não se edita aqui, e sim no painel do site pessoal. Rode `npm run reserva` antes de publicar, para a cópia de segurança do conteúdo ir junto.
+
+<br/>
+
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-142220?style=for-the-badge&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+</div>
+
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Visão geral em números](#-visão-geral-em-números)
+4. [Como funciona](#-como-funciona)
+5. [Visão geral](#-visão-geral)
+6. [De onde vem o conteúdo](#-de-onde-vem-o-conteúdo)
+7. [Comandos](#-comandos)
+8. [Estrutura de pastas](#-estrutura-de-pastas)
+9. [Perguntas frequentes](#-perguntas-frequentes)
+10. [Licença](#-licença)
+
+---
+
+## 🎯 O que é
+
+Currículo online de Estevam Souza em Astro: perfil, carreira, competências e projetos lidos do painel do site pessoal por MCP, sempre com os mesmos dados do site principal.
+
+---
+
+## 🏷 É um SaaS ou Micro-SaaS?
+
+Site pessoal ou institucional, aberto a qualquer visitante. Não tem planos nem cobrança.
+
+---
+
+## 📊 Visão geral em números
+
+| Item | Quantidade |
+|---|---|
+| Arquivos no repositório | 37 |
+| Linhas de código | 1.970 |
+| Linguagens principais | CSS, Astro, JavaScript (módulos), HTML |
+| Fluxos do GitHub Actions | 1 |
+
+Contagem de 25/12/2026, sem dependências nem arquivos gerados pela instalação.
+
+---
+
+## ⚡ Como funciona
+
+```mermaid
+flowchart LR
+  A[Painel do site pessoal] -- MCP público, só leitura --> B[Este site]
+  R[Reserva guardada no repositório] -. se o painel não responder .-> B
+  B --> V[Visitante]
+```
+
+1. O conteúdo é editado no painel de `www.estevamsouza.com.br`.
+2. Este site lê o painel pelo MCP público, que só permite leitura. A mudança aparece em até um minuto.
+3. Se o painel não responder, o site usa a última reserva salva. `/api/estado` diz de onde veio o conteúdo.
+
+---
+
+## 🔎 Visão geral
 
 https://curriculo-estevam.vercel.app
 
 Astro. Perfil, carreira, competências e projetos do painel (/admin/career, /admin/about, /admin/work).
 
-## De onde vem o conteúdo
+---
+
+## 📌 De onde vem o conteúdo
 
 O site lê o MCP público `https://www.estevamsouza.com.br/api/mcp/publico` (só leitura, só o que está publicado), pelas ferramentas: perfil, curriculo, projetos.
 O que muda no painel aparece aqui em até um minuto. Se o painel sair do ar, o site usa a última cópia que leu ou `src/lib/reserva.json`.
@@ -12,7 +94,9 @@ O que muda no painel aparece aqui em até um minuto. Se o painel sair do ar, o s
 
 O conteúdo que ficava nos arquivos está guardado em `conteudo-antigo/`. Ele não entra no site.
 
-## Comandos
+---
+
+## ⌨ Comandos
 
 ```bash
 npm install
@@ -22,3 +106,41 @@ npm run reserva   # atualiza a cópia de reserva antes de publicar
 ```
 
 `PAINEL_MCP` troca o endereço do painel, para testar localmente.
+
+---
+
+## 📁 Estrutura de pastas
+
+```text
+src/              páginas, componentes e a leitura do painel
+scripts/          gera a reserva do conteúdo
+public/           imagens e ícones
+conteudo-antigo/  textos da versão anterior, guardados como histórico
+```
+
+---
+
+## ❓ Perguntas frequentes
+
+**Onde eu mudo uma experiência?**
+No painel do site pessoal, em `/admin/career`. Não é preciso publicar este projeto de novo.
+
+**E se o painel sair do ar?**
+O site continua de pé com a reserva que foi salva na última publicação.
+
+**O push no GitHub publica o site?**
+Não. A publicação é feita pela linha de comando da Vercel.
+
+---
+
+## 📄 Licença
+
+Veja o arquivo [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
