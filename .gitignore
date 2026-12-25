@@ -20,4 +20,7 @@ pnpm-debug.log*
 .DS_Store
 
 # lock
-package-lock.json
+package-lock.json.vercel
+.next
+dist
+.astro

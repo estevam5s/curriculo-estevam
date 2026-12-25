@@ -2,8 +2,8 @@
 const { lists } = Astro.props;
 ---
 {lists.map((item) => (
-  <p>{item.language}</p>
+  <p>{item.nome} <span class="w3-opacity w3-small">{item.nivel}</span></p>
   <div class="w3-light-grey w3-round-xlarge">
-    <div class="w3-round-xlarge w3-teal" style={`height:24px;width:${item.percentage}%`}></div>
+    <div class="w3-round-xlarge w3-teal" style={`height:10px;width:${item.percentual}%`}></div>
   </div>
 ))}

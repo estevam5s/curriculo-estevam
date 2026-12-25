@@ -1,15 +1,18 @@
 {
-  "name": "@example/basics",
-  "version": "0.0.1",
+  "name": "curriculo-estevam",
+  "type": "module",
+  "version": "2.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "reserva": "node scripts/reserva.mjs"
   },
-  "devDependencies": {
-    "astro": "^1.1.1"
+  "dependencies": {
+    "@astrojs/vercel": "latest",
+    "astro": "latest"
   }
 }

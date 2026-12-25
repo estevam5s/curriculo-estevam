@@ -1,0 +1,139 @@
+---
+import Avatar from '../components/Avatar.astro'
+import Text from '../components/Text.astro'
+import Title from '../components/Title.astro'
+import Subtitle from '../components/Subtitle.astro'
+import Languages from '../components/Languages.astro'
+import Item from '../components/Item.astro'
+import config from '../config.json'
+import { ler } from '../lib/painel.mjs'
+
+const [perfil, curriculo, lista] = await Promise.all([ler('perfil'), ler('curriculo'), ler('projetos', { completos: true })])
+if (!perfil || !curriculo) return new Response('O currículo não pôde ser carregado agora. Tente de novo em instantes.', { status: 503 })
+
+const contato = (t: string) => perfil.contatos.find((c: { titulo: string }) => c.titulo.toLowerCase().startsWith(t))
+const email = contato('e-mail'), pdf = contato('currículo')
+const redes = perfil.contatos.filter((c: { url: string }) => /linkedin|github/.test(c.url))
+const grupos = Object.entries(curriculo.competencias.reduce((g: Record<string, string[]>, c: { name: string; category: string }) => ({ ...g, [c.category]: [...(g[c.category] ?? []), c.name] }), {})) as Array<[string, string[]]>
+const vistas = new Set<string>()
+const tecnologias = perfil.tecnologias.filter((t: string) => !vistas.has(t.toLowerCase()) && vistas.add(t.toLowerCase()))
+const projetos = lista?.projetos ?? [], destaques = projetos.filter((p: { destaque: boolean }) => p.destaque)
+const PROJETOS = 'https://www.estevamsouza.com.br/projects'
+---
+<!DOCTYPE html>
+<html lang={config.siteLanguage}>
+<head>
+<meta charset="UTF-8">
+<title>{config.siteTitle}</title>
+<meta name="description" content={perfil.apresentacao}>
+<meta name="keywords" content={config.siteKeywords}>
+<meta name="author" content={config.siteAuthor}>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content={config.siteTitle}>
+<meta property="og:description" content={perfil.apresentacao}>
+<meta property="og:image" content={perfil.foto}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/styles/global.css">
+<link rel="stylesheet" href="/styles/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style is:global>
+  .lista { padding-left: 20px; margin: 0 0 12px; }
+  .marcas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .marcas .w3-tag { font-size: 13px; }
+  .w3-container a.linha { text-decoration: none; }
+  .w3-container a.linha:hover { text-decoration: underline; }
+  p, a, h2, h5 { overflow-wrap: anywhere; }
+  .projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding-bottom: 16px; }
+  .projetos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+  .projetos p { margin: 4px 0 0; font-size: 14px; }
+  @media print { .w3-card-4, .w3-card { box-shadow: none !important; } .nao-imprime, .projetos img { display: none !important; } body { background: #fff !important; } }
+</style>
+</head>
+<body class="w3-light-grey">
+<div class="w3-content w3-margin-top" style="max-width:1400px;">
+  <div class="w3-row-padding">
+    <div class="w3-third">
+      <div class="w3-white w3-text-grey w3-card-4">
+        <Avatar name={perfil.nome} image={perfil.foto} />
+        <div class="w3-container">
+          <Text text={perfil.cargo} icon="fa-briefcase" />
+          <Text text={perfil.local} icon="fa-home" />
+          {email && <p><i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-teal"></i><a class="linha" href={email.url}>{email.valor}</a></p>}
+          <Text text={config.telefone} icon="fa-phone" />
+          <p><i class="fa fa-globe fa-fw w3-margin-right w3-large w3-text-teal"></i><a class="linha" href={perfil.site}>{perfil.site.replace(/^https:..(www\.)?/, '')}</a></p>
+          {perfil.disponivel && <p><span class="w3-tag w3-teal w3-round">{perfil.disponivel_texto}</span></p>}
+          <p class="nao-imprime">
+            {pdf && <a class="w3-button w3-teal w3-round" href={pdf.url}><i class="fa fa-download w3-margin-right"></i>Baixar em PDF</a>}
+          </p>
+          <hr>
+
+          <Subtitle text="Habilidades" icon="fa-asterisk" />
+          {grupos.map(([nome, itens]) => (
+            <p><b>{nome}</b></p>
+            <ul class="lista">{itens.map((i) => <li>{i}</li>)}</ul>
+          ))}
+          <br>
+          <Subtitle text="Tecnologias" icon="fa-code" />
+          <p class="marcas">{tecnologias.map((t: string) => <span class="w3-tag w3-light-grey w3-round">{t}</span>)}</p>
+          <br>
+          <Subtitle text="Idiomas" icon="fa-globe" />
+          <Languages lists={config.idiomas} />
+          <br>
+        </div>
+      </div><br>
+    </div>
+
+    <div class="w3-twothird">
+      <div class="w3-container w3-card w3-white w3-margin-bottom">
+        <Title text="Sobre" icon="fa-user" />
+        <div class="w3-container"><p>{perfil.sobre.texto}</p><p>{perfil.sobre.complemento}</p></div>
+      </div>
+      <div class="w3-container w3-card w3-white w3-margin-bottom">
+        <Title text="Experiência" icon="fa-suitcase" />
+        {curriculo.experiencias.map((i: object) => <Item item={i} />)}
+      </div>
+      <div class="w3-container w3-card w3-white w3-margin-bottom">
+        <Title text="Formação acadêmica" icon="fa-certificate" />
+        {curriculo.formacao.map((i: object) => <Item item={i} curso />)}
+      </div>
+      {curriculo.certificacoes.length + curriculo.cursos.length > 0 && (
+        <div class="w3-container w3-card w3-white w3-margin-bottom">
+          <Title text="Certificações e cursos" icon="fa-trophy" />
+          {[...curriculo.certificacoes.map((c: Record<string, string>) => ({ ...c, casa: c.issuer, url: c.credential_url })), ...curriculo.cursos.map((c: Record<string, string>) => ({ ...c, casa: c.platform, url: c.certificate_url, date: c.completed_at }))].map((c) => (
+            <div class="w3-container">
+              <h5 class="w3-opacity"><b>{c.url ? <a class="linha" href={c.url}>{c.title}</a> : c.title}</b></h5>
+              <h6 class="w3-text-teal">{[c.casa, c.level, c.date?.slice(0, 4)].filter(Boolean).join(' / ')}</h6>
+              {c.description && <p>{c.description}</p>}
+              <hr>
+            </div>
+          ))}
+        </div>
+      )}
+      {destaques.length > 0 && (
+        <div class="w3-container w3-card w3-white">
+          <Title text="Projetos" icon="fa-cubes" />
+          <div class="w3-container projetos">
+            {destaques.map((p: Record<string, string> & { stack: string[] }) => (
+              <a class="linha" href={`${PROJETOS}?p=${p.slug}`}>
+                {p.capa && <img src={p.capa} alt="" loading="lazy">}
+                <b>{p.nome}</b>
+                <p class="w3-text-teal">{p.categoria}</p>
+                <p>{p.stack.slice(0, 5).join(', ')}</p>
+              </a>
+            ))}
+          </div>
+          <p class="w3-container"><a href={PROJETOS}>Ver os {lista.total} projetos com ficha completa</a></p>
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<footer class="w3-container w3-teal w3-center w3-margin-top">
+  <p>Encontre-me nas redes sociais.</p>
+  {redes.map((r: { url: string; titulo: string }) => <a href={r.url} target="_blank" rel="noopener" aria-label={r.titulo} style="text-decoration:none"><i class={`fa ${r.url.includes('github') ? 'fa-github' : 'fa-linkedin'} w3-hover-opacity w3-xlarge w3-margin-right`}></i></a>)}
+  <p>Feito por <a href={perfil.site}>Estevam</a></p>
+</footer>
+</body>
+</html>

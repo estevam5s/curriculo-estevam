@@ -1,4 +1,5 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from 'astro/config'
+import vercel from '@astrojs/vercel'
 
-// https://astro.build/config
-export default defineConfig({});
+// A página é montada no servidor, com os dados lidos do painel pelo MCP.
+export default defineConfig({ site: 'https://curriculo-estevam.vercel.app', output: 'server', adapter: vercel() })

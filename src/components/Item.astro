@@ -1,0 +1,13 @@
+---
+import { periodo } from '../lib/datas'
+
+const { item, curso = false } = Astro.props
+---
+<div class="w3-container">
+  <h5 class="w3-opacity"><b>{item.cargo}{item.empresa && ` / ${item.empresa}`}</b></h5>
+  <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>{periodo(item, curso)}{item.atual && <Fragment> <span class="w3-tag w3-teal w3-round">{curso ? 'Em andamento' : 'Atual'}</span></Fragment>}</h6>
+  <p>{item.descricao}</p>
+  {item.destaques.length > 0 && <ul class="lista">{item.destaques.map((d: string) => <li>{d}</li>)}</ul>}
+  {item.tecnologias.length > 0 && <p class="marcas">{item.tecnologias.map((t: string) => <span class="w3-tag w3-light-grey w3-round">{t}</span>)}</p>}
+  <hr>
+</div>
