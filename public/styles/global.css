@@ -1,3 +1,5 @@
+@font-face { font-family: 'Roboto'; font-weight: 400; font-display: swap; src: url('/fontes/roboto-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; font-display: swap; src: url('/fontes/roboto-latin-700-normal.woff2') format('woff2'); }
 html,
 body,
 h1,
@@ -7,5 +9,5 @@ h4,
 h5,
 h6 {
   font-family: 'Roboto', sans-serif;
-  font-display: swap;
 }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

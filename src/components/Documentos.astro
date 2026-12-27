@@ -1,0 +1,10 @@
+---
+import { LEGAL_LINKS } from '../lib/legal.mjs'
+---
+<nav aria-label="Documentos" class="nao-imprime">
+  <ul class="documentos">{LEGAL_LINKS.map(([h, n]) => <li><a href={h}>{n}</a></li>)}</ul>
+</nav>
+<style>
+  .documentos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 8px 0; padding: 0; list-style: none; }
+  .documentos a { display: inline-block; padding: 8px 0; }
+</style>

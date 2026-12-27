@@ -5,6 +5,8 @@ import Title from '../components/Title.astro'
 import Subtitle from '../components/Subtitle.astro'
 import Languages from '../components/Languages.astro'
 import Item from '../components/Item.astro'
+import Cabeca from '../components/Cabeca.astro'
+import Documentos from '../components/Documentos.astro'
 import config from '../config.json'
 import { ler } from '../lib/painel.mjs'
 
@@ -18,26 +20,19 @@ const grupos = Object.entries(curriculo.competencias.reduce((g: Record<string, s
 const vistas = new Set<string>()
 const tecnologias = perfil.tecnologias.filter((t: string) => !vistas.has(t.toLowerCase()) && vistas.add(t.toLowerCase()))
 const projetos = lista?.projetos ?? [], destaques = projetos.filter((p: { destaque: boolean }) => p.destaque)
+const dados = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: 'pt-BR',
+  mainEntity: { '@type': 'Person', name: perfil.nome, jobTitle: perfil.cargo, description: perfil.apresentacao, image: perfil.foto, url: perfil.site, sameAs: redes.map((r: { url: string }) => r.url) },
+}
 const PROJETOS = 'https://www.estevamsouza.com.br/projects'
 ---
 <!DOCTYPE html>
 <html lang={config.siteLanguage}>
 <head>
-<meta charset="UTF-8">
-<title>{config.siteTitle}</title>
-<meta name="description" content={perfil.apresentacao}>
-<meta name="keywords" content={config.siteKeywords}>
-<meta name="author" content={config.siteAuthor}>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content={config.siteTitle}>
-<meta property="og:description" content={perfil.apresentacao}>
-<meta property="og:image" content={perfil.foto}>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="stylesheet" href="/styles/global.css">
-<link rel="stylesheet" href="/styles/w3.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<Cabeca titulo={config.siteTitle} descricao={perfil.apresentacao} dados={dados} />
+<link rel="stylesheet" href="/styles/icones.css">
 <style is:global>
+  .w3-display-bottomleft h1 { font-size: 30px; }
   .lista { padding-left: 20px; margin: 0 0 12px; }
   .marcas { display: flex; flex-wrap: wrap; gap: 6px; }
   .marcas .w3-tag { font-size: 13px; }
@@ -51,7 +46,7 @@ const PROJETOS = 'https://www.estevamsouza.com.br/projects'
 </style>
 </head>
 <body class="w3-light-grey">
-<div class="w3-content w3-margin-top" style="max-width:1400px;">
+<main class="w3-content w3-margin-top" style="max-width:1400px;">
   <div class="w3-row-padding">
     <div class="w3-third">
       <div class="w3-white w3-text-grey w3-card-4">
@@ -128,13 +123,14 @@ const PROJETOS = 'https://www.estevamsouza.com.br/projects'
       )}
     </div>
   </div>
-</div>
+</main>
 
 <footer class="w3-container w3-teal w3-center w3-margin-top">
   <p><svg viewBox="0 0 256 256" width="36" height="36" fill="currentColor" role="img" aria-label="Estevam Souza"><path d="M40 24H188L220 56V80H92V104H156L188 136V152H92V176H188L220 208V232H40Z"/></svg></p>
   <p>Encontre-me nas redes sociais.</p>
-  {redes.map((r: { url: string; titulo: string }) => <a href={r.url} target="_blank" rel="noopener" aria-label={r.titulo} style="text-decoration:none"><i class={`fa ${r.url.includes('github') ? 'fa-github' : 'fa-linkedin'} w3-hover-opacity w3-xlarge w3-margin-right`}></i></a>)}
+  {redes.map((r: { url: string; titulo: string }) => <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.titulo} style="text-decoration:none"><i class={`fa ${r.url.includes('github') ? 'fa-github' : 'fa-linkedin'} w3-hover-opacity w3-xlarge w3-margin-right`}></i></a>)}
   <p>Feito por <a href={perfil.site}>Estevam</a></p>
+  <Documentos />
 </footer>
 </body>
 </html>

@@ -1,0 +1,19 @@
+---
+import Cabeca from '../components/Cabeca.astro'
+import Documentos from '../components/Documentos.astro'
+import config from '../config.json'
+import '../styles/legal.css'
+
+const { titulo, descricao, html, oculta = false } = Astro.props
+---
+<!DOCTYPE html>
+<html lang={config.siteLanguage}>
+<head>
+<Cabeca titulo={`${titulo} | ${config.siteTitle}`} descricao={descricao} oculta={oculta} />
+</head>
+<body class="w3-light-grey">
+<header class="w3-container w3-teal"><p><a href="/">Voltar ao currículo</a></p></header>
+<main class="w3-white"><div class="lg" set:html={html} /></main>
+<footer class="w3-container w3-teal w3-center"><Documentos /></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+---
+import config from '../config.json'
+
+const { titulo, descricao, oculta = false, dados } = Astro.props
+const canonica = new URL(Astro.url.pathname, Astro.site), foto = new URL('/social.png', Astro.site)
+---
+<meta charset="UTF-8">
+<title>{titulo}</title>
+<meta name="description" content={descricao}>
+<meta name="author" content={config.siteAuthor}>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{oculta ? <meta name="robots" content="noindex, follow"> : <link rel="canonical" href={canonica}>}
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content={config.siteTitle}>
+<meta property="og:url" content={canonica}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descricao}>
+<meta property="og:image" content={foto}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={config.siteTitle}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={descricao}>
+<meta name="twitter:image" content={foto}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles/global.css">
+<link rel="stylesheet" href="/styles/w3.css">
+{dados && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />}
