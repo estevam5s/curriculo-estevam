@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro:middleware'
 
 // O conteúdo do painel já chega limpo; estes cabeçalhos seguram o que passar.
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://sistemas.estevamsouza.com.br; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://sistemas.estevamsouza.com.br; object-src 'none'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 const CABECALHOS = {
   'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'strict-origin-when-cross-origin',
   'strict-transport-security': 'max-age=63072000', 'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
